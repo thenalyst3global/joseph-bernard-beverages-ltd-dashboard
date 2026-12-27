@@ -1,0 +1,6 @@
+title: "Beverages Ltd: Revenue Risk & Payment Intelligence Dashboard"
+description: "Power BI, SQL and Excel data analytics portfolio project."
+author: "Bernard Joseph"
+# All site paths are relative, so no baseurl is needed. No theme is used.
+exclude:
+  - README.md

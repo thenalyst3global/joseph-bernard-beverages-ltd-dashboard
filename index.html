@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beverages Ltd: Revenue Risk &amp; Payment Intelligence Dashboard | Bernard Joseph</title>
+  <meta name="description" content="Power BI, SQL and Excel case study by Bernard Joseph: £40.79K of revenue at risk traced to four retailers, with collection days falling from 34 to 30.">
+  <meta name="author" content="Bernard Joseph">
+  <meta property="og:title" content="Beverages Ltd: Revenue Risk &amp; Payment Intelligence Dashboard">
+  <meta property="og:description" content="A six-page Power BI report showing where cash is tied up and which retailers to follow up first.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top">Beverages Ltd <span>BI case study</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#findings">Findings</a>
+      <a href="#explore">Charts</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#actions">Actions</a>
+      <a href="#demo">Demo</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Portfolio project · Data Analyst | BI Analyst</p>
+      <h1>Revenue Risk &amp; Payment Intelligence Dashboard</h1>
+      <p class="lead">Beverages Ltd was selling a lot of product but could not clearly see how quickly customers paid. This six-page Power BI report shows where cash is tied up and which retailers to follow up first.</p>
+      <ul class="badges" aria-label="Technology stack">
+        <li>Excel</li><li>SQL</li><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Azure Maps</li>
+      </ul>
+      <div class="buttons">
+        <a class="btn primary" href="#findings">Explore the findings</a>
+        <a class="btn" href="assets/documents/Beverages_Ltd_BI_Portfolio.pdf" download>Download PDF</a>
+        <a class="btn" href="#demo">Watch demo</a>
+      </div>
+    </div>
+    <figure class="shot">
+      <button class="zoom" data-caption="Overview: monthly sales against average days to pay."><img src="assets/images/dashboard-overview.jpg" width="1160" height="657" alt="Overview page of the Power BI report with headline KPIs and a monthly chart of sales and days to pay"></button>
+    </figure>
+  </div>
+  <dl class="wrap kpis">
+    <div><dt>Total revenue</dt><dd>£1.21M</dd></div>
+    <div class="risk"><dt>Revenue at risk</dt><dd>£40.79K</dd></div>
+    <div class="risk"><dt>Share at risk</dt><dd>3.36%</dd></div>
+    <div><dt>Avg days to pay</dt><dd>31</dd></div>
+    <div><dt>Units sold</dt><dd>2.31M</dd></div>
+  </dl>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <h2>Project overview</h2>
+    <div class="grid three">
+      <article class="card"><h3>Business context</h3><p>A multi-region beverage distributor selling across the West, Northeast and South of the United States, with four major retail partners: Walmart, Costco, Walgreens and Target.</p></article>
+      <article class="card"><h3>Analytical scope</h3><p>288 sales and payment records covering revenue, payment behaviour, product contribution, regions and retailer credit risk.</p></article>
+      <article class="card"><h3>Why it matters</h3><p>Late payment ties up cash and makes cash-flow planning difficult. Sales and finance had no shared benchmark.</p></article>
+    </div>
+
+    <h2 class="sub">Business problem and objectives</h2>
+    <div class="grid two">
+      <article class="card accent"><h3>The business problem</h3>
+        <ul>
+          <li>No clear view of how quickly each retailer paid</li>
+          <li>Average days to pay was 34 in January, with some payments taking up to 65 days</li>
+          <li>Brand-level and regional risk were not visible</li>
+          <li>No early warning for overdue balances</li>
+        </ul></article>
+      <article class="card"><h3>Analytical questions</h3>
+        <ul>
+          <li>How quickly does each retailer settle its bills?</li>
+          <li>How much revenue is at risk, and with whom?</li>
+          <li>Which products are linked to payment delays?</li>
+          <li>Where is revenue and risk concentrated by region?</li>
+        </ul></article>
+      <article class="card"><h3>Objective</h3><p>Build an interactive, action-focused dashboard that turns sales and payment data into a risk-management tool, so leadership and finance can follow up on overdue receivables before they age further.</p></article>
+      <article class="card"><h3>Expected business value</h3><p>One shared view for finance, credit, sales and brand teams to support working-capital decisions, credit terms and follow-up priorities.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="tools" class="tint">
+  <div class="wrap">
+    <h2>Tools and technologies</h2>
+    <div class="grid three">
+      <article class="card"><h3>Excel</h3><p class="tag">Extract and prepare</p><p>Data extraction, missing-value checks, VLOOKUP and XLOOKUP against master reference tables.</p></article>
+      <article class="card"><h3>SQL</h3><p class="tag">Validate</p><p>Duplicate removal, relationship checks, UNION, JOINs, WHERE and aggregate reconciliation.</p></article>
+      <article class="card"><h3>Power BI</h3><p class="tag">Model and visualise</p><p>Star schema, DAX measures, Power Query (M), Azure Maps, custom tooltips, drill-through and slicers.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>Analysis and methodology</h2>
+    <ol class="steps">
+      <li><h3>Collect and understand</h3><p>Extracted the sales and payment data in Excel.</p></li>
+      <li><h3>Inspect</h3><p>Checked for missing values and inconsistencies.</p></li>
+      <li><h3>Clean and transform</h3><p>Handled missing values and reconciled retailer and product records with lookups. Power Query handled final typing and load.</p></li>
+      <li><h3>Validate</h3><p>In SQL, removed duplicates, verified relationships and reconciled revenue totals and payment cycles.</p></li>
+      <li><h3>Model</h3><p>Built a star schema: a sales and payments fact table with retailer, product, region and date dimensions.</p></li>
+      <li><h3>Define KPIs</h3><p>Wrote DAX for revenue at risk, payment velocity, risk tiers and ageing.</p></li>
+      <li><h3>Build the dashboard</h3><p>Designed six interactive report pages.</p></li>
+      <li><h3>Interpret and recommend</h3><p>Turned findings into prioritised follow-up actions.</p></li>
+    </ol>
+    <details class="card">
+      <summary>Key DAX measures</summary>
+      <p>Revenue at risk is revenue from sales paid in more than 30 days. The percentage ignores the Payment Status slicer, so the rate stays stable while still responding to retailer, region and month filters.</p>
+<pre><code>Revenue = SUM(BeveragesCo[TotalSales])
+
+Revenue At Risk =
+CALCULATE(
+    SUM(BeveragesCo[TotalSales]),
+    BeveragesCo[Days to Payment] &gt; 30
+) + 0
+
+% Revenue at Risk =
+VAR TotalRevenue =
+    CALCULATE([Revenue], REMOVEFILTERS(BeveragesCo[Payment Status]))
+VAR RevenueLate =
+    CALCULATE(
+        [Revenue],
+        BeveragesCo[Days to Payment] &gt; 30,
+        REMOVEFILTERS(BeveragesCo[Payment Status])
+    )
+RETURN DIVIDE(RevenueLate, TotalRevenue, 0)</code></pre>
+    </details>
+  </div>
+</section>
+
+<section id="findings" class="dark">
+  <div class="wrap">
+    <h2>Key findings</h2>
+    <div class="grid two">
+      <article class="insight wide">
+        <p class="big">34 → 30 days</p>
+        <h3>Collections improved after Q1 and stayed there</h3>
+        <p>Average days to pay fell from January to April, then held at 30 through December. The dashboard links this to Q1 policy enforcement. No payment took longer than 30 days from April, so all revenue at risk arose in Q1.</p>
+        <p class="so"><strong>So what:</strong> keep the policy and watch for any month that moves above 30.</p>
+      </article>
+      <article class="insight">
+        <p class="big">68.2%</p>
+        <h3>Two retailers hold most of the risk</h3>
+        <p>Walmart (£14,200) and Costco (£13,625) account for £27,825 of £40,787.50.</p>
+        <p class="so"><strong>So what:</strong> start collection effort with these two.</p>
+      </article>
+      <article class="insight">
+        <p class="big">4.11%</p>
+        <h3>Costco has the highest risk rate</h3>
+        <p>It also has the largest Very Late balance (£7,750). Target is lowest at 2.23%, but still has £2,362.50 Very Late.</p>
+        <p class="so"><strong>So what:</strong> rate and balance size call for different follow-up.</p>
+      </article>
+      <article class="insight">
+        <p class="big">65 and 57 days</p>
+        <h3>Brand risk sits in a few Very Late payments</h3>
+        <p>These are averages of the High-risk payments only for Diet Coke and Sprite, drawn from three Very Late records. Both brands average about 31 days overall. Costco is the main risk driver for both.</p>
+        <p class="so"><strong>So what:</strong> monitor payment speed by brand as well as by retailer.</p>
+      </article>
+      <article class="insight">
+        <p class="big">48.01%</p>
+        <h3>The West leads revenue</h3>
+        <p>Regional collection cycles are close (30 to 31 days). Very Late payments appear in California and Texas, not New York.</p>
+        <p class="so"><strong>So what:</strong> begin regional follow-up in those two states.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <h2>Explore the Data: Interactive Visualisation Preview</h2>
+    <p class="intro">Choose a view, then hover or tap a bar or point for the figure. Values come from the project report and dashboard.</p>
+    <div class="tabs" role="group" aria-label="Choose a chart">
+      <button aria-pressed="true" data-chart="sales">Monthly sales</button>
+      <button aria-pressed="false" data-chart="days">Days to pay</button>
+      <button aria-pressed="false" data-chart="retailers">Retailer risk</button>
+      <button aria-pressed="false" data-chart="brands">Brand revenue</button>
+      <button aria-pressed="false" data-chart="regions">Regions</button>
+    </div>
+    <div class="card chart-card">
+      <h3 id="chart-title">Monthly sales</h3>
+      <p id="chart-note"></p>
+      <div class="chart-box"><canvas id="chart" role="img" aria-label="Chart of the selected view. The same figures are in the table below."></canvas></div>
+      <details><summary>View as table</summary><div class="table-scroll" id="chart-table"></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="tint">
+  <div class="wrap">
+    <h2>Dashboard preview</h2>
+    <p class="intro">Five of the six report pages (the sixth is the front-page navigation hub). Select an image to enlarge it.</p>
+    <div class="grid two gallery">
+      <figure class="shot"><button class="zoom" data-caption="Overview: monthly sales against average days to pay."><img loading="lazy" src="assets/images/dashboard-overview.jpg" width="1160" height="657" alt="Overview page showing monthly sales bars and days-to-pay line"></button><figcaption><strong>Overview.</strong> Headline KPIs and the monthly sales and payment-cycle trend.</figcaption></figure>
+      <figure class="shot"><button class="zoom" data-caption="Products: brand volume, revenue contribution and payment velocity."><img loading="lazy" src="assets/images/dashboard-products.jpg" width="1154" height="657" alt="Products page with brand unit sales, revenue treemap and payment velocity table"></button><figcaption><strong>Products.</strong> Units, revenue share and payment risk tier by brand.</figcaption></figure>
+      <figure class="shot"><button class="zoom" data-caption="Retailers: credit risk scatter and revenue at risk."><img loading="lazy" src="assets/images/dashboard-retailers.jpg" width="1160" height="660" alt="Retailers page with credit risk scatter plot and revenue at risk table"></button><figcaption><strong>Retailers.</strong> Units sold against payment days, and share of each retailer's revenue at risk.</figcaption></figure>
+      <figure class="shot"><button class="zoom" data-caption="Geography: regional revenue and state map."><img loading="lazy" src="assets/images/dashboard-geography.jpg" width="1159" height="655" alt="Geography page with regional revenue bars and a US map highlighting California, New York and Texas"></button><figcaption><strong>Geography.</strong> Revenue by region with state-level drill-through.</figcaption></figure>
+      <figure class="shot"><button class="zoom" data-caption="Retailer Details: benchmark, ageing, liquidity matrix and accountability table."><img loading="lazy" src="assets/images/dashboard-retailer-details.jpg" width="1161" height="664" alt="Retailer Details page with benchmark trend, ageing profile, liquidity matrix and accountability table"></button><figcaption><strong>Retailer Details.</strong> Benchmark trend, ageing profile and who owes what.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="actions">
+  <div class="wrap">
+    <h2>Recommendations and value</h2>
+    <p class="intro">These are proposed actions. The documentation does not report them as implemented.</p>
+    <ul class="actions">
+      <li><span class="pill critical">Critical</span><div><h3>Escalate Costco to a credit review</h3><p>Renegotiate terms and link continued supply to settling the overdue balance.</p><p class="benefit">Potential benefit: lower exposure with the highest-rate account.</p></div></li>
+      <li><span class="pill high">High</span><div><h3>Follow up Walmart's £14,200 now</h3><p>All of it is still in the Late tier.</p><p class="benefit">Potential benefit: protect cash before it ages into Very Late.</p></div></li>
+      <li><span class="pill">Medium</span><div><h3>Monitor Walgreens and Target</h3><p>Monthly account check-ins and automatic late-payment alerts.</p><p class="benefit">Potential benefit: stop smaller balances growing.</p></div></li>
+      <li><span class="pill">Medium</span><div><h3>Start regional follow-up in California and Texas</h3><p>Focus collection where Very Late payments appear.</p><p class="benefit">Potential benefit: better targeted collection effort.</p></div></li>
+      <li><span class="pill">Ongoing</span><div><h3>Add brand payment velocity to monthly reviews</h3><p>Set credit terms with product-level evidence.</p><p class="benefit">Potential benefit: earlier warning of risk hidden in retailer averages.</p></div></li>
+    </ul>
+    <p class="card measured"><strong>Measured in the data:</strong> days to pay fell from 34 to 30 and held for nine months, and £40,787.50 of revenue at risk was attributed to named retailers.</p>
+  </div>
+</section>
+
+<section id="demo" class="tint">
+  <div class="wrap narrow">
+    <h2>Project demonstration</h2>
+    <p class="intro">A walkthrough of the dashboard.</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/g6XoKkZPKb8" title="Beverages Ltd dashboard demonstration video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <p><a href="https://youtu.be/g6XoKkZPKb8" target="_blank" rel="noopener">Open on YouTube</a></p>
+  </div>
+</section>
+
+<section id="documentation">
+  <div class="wrap narrow card download">
+    <div><h2>Project documentation</h2><p>Six-page PDF covering the business challenge, tools, DAX measures, dashboard design, findings, recommendations and stakeholder value.</p></div>
+    <a class="btn primary" href="assets/documents/Beverages_Ltd_BI_Portfolio.pdf" download="Beverages_Ltd_BI_Portfolio.pdf">Download PDF</a>
+  </div>
+</section>
+
+<section id="about" class="tint">
+  <div class="wrap narrow">
+    <h2>About the analyst</h2>
+    <h3>Bernard Joseph</h3>
+    <p class="tag">Data Analyst | BI Analyst</p>
+    <p>Focused on data analytics, business intelligence, SQL, Power BI, Excel, data quality, KPI reporting and business decision support.</p>
+    <a class="btn" href="https://www.linkedin.com/in/bernard-joseph-oyakhilome" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  </div>
+</section>
+
+<section class="dark cta">
+  <div class="wrap narrow">
+    <h2>Seen enough to talk?</h2>
+    <div class="buttons">
+      <a class="btn primary" href="https://www.linkedin.com/in/bernard-joseph-oyakhilome" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="#explore">Explore the project</a>
+      <a class="btn" href="#demo">Watch demo</a>
+      <a class="btn" href="assets/documents/Beverages_Ltd_BI_Portfolio.pdf" download>Download PDF</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Beverages Ltd: Revenue Risk &amp; Payment Intelligence Dashboard</p>
+    <p>© <span id="year">2026</span> Bernard Joseph · <a href="https://www.linkedin.com/in/bernard-joseph-oyakhilome" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-label="Enlarged dashboard image">
+  <button class="close">Close</button>
+  <div class="lb-scroll"><img src="assets/images/dashboard-overview.jpg" alt=""></div>
+  <p></p>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
